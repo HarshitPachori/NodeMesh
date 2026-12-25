@@ -1,0 +1,42 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4892c19c-0979-4aa5-b8d6-42b86ccb323d",
+  "prevIds": [
+    "399405e6-d4f2-4909-becb-f1c85cc1ea78"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Post",
+        "idx_author_idx"
+      ],
+      "writes": [
+        "s|idx|public.idx_author_idx",
+        "n|idx|public.idx_author_idx",
+        "n|rel|public.idx_author_idx",
+        "s|idx|public.idx_post_author_id",
+        "n|idx|public.idx_post_author_id",
+        "n|rel|public.idx_post_author_id"
+      ],
+      "reads": [
+        "e|tbl|public.Post",
+        "n|sch|public",
+        "e|col|public.Post.authorId"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "indexes\u0000[\"public\",\"idx_author_idx\"]",
+      "set": {
+        "name": "idx_post_author_id"
+      }
+    }
+  ]
+}

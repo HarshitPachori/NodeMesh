@@ -1,0 +1,1 @@
+ALTER INDEX "idx_author_idx" RENAME TO "idx_post_author_id";

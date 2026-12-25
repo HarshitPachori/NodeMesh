@@ -1,5 +1,4 @@
-import { index, text, timestamp, uuid } from "drizzle-orm/pg-core/index";
-import { pgTable } from "drizzle-orm/pg-core/table";
+import { index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 export const user = pgTable("User", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -12,7 +11,7 @@ export const user = pgTable("User", {
   updatedAt: timestamp("updatedAt", { withTimezone: true })
     .defaultNow()
     .notNull(),
-},);
+});
 
 export const post = pgTable(
   "Post",
@@ -30,5 +29,5 @@ export const post = pgTable(
       .defaultNow()
       .notNull(),
   },
-  (table) => [index("idx_author_idx").on(table.authorId)],
+  (table) => [index("idx_post_author_id").on(table.authorId)],
 );
