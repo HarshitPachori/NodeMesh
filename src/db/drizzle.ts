@@ -1,6 +1,5 @@
 import { drizzle } from "drizzle-orm/neon-http";
 import "server-only";
-import * as schema from "./schema";
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -8,4 +7,4 @@ if (!databaseUrl) {
 }
 export const db = drizzle(databaseUrl);
 
-export { schema };
+export * from "./schema";

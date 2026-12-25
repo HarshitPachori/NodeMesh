@@ -1,6 +1,6 @@
 import { index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
-export const user = pgTable("User", {
+export const Users = pgTable("User", {
   id: uuid("id").defaultRandom().primaryKey(),
   email: text("email").notNull().unique(),
   username: text("username"),
@@ -13,7 +13,7 @@ export const user = pgTable("User", {
     .notNull(),
 });
 
-export const post = pgTable(
+export const Posts = pgTable(
   "Post",
   {
     id: uuid("id").defaultRandom().primaryKey(),
@@ -21,7 +21,7 @@ export const post = pgTable(
     content: text("content").notNull(),
     authorId: uuid("authorId")
       .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
+      .references(() => Users.id, { onDelete: "cascade" }),
     createdAt: timestamp("createdAt", { withTimezone: true })
       .defaultNow()
       .notNull(),
